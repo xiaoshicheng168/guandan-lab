@@ -81,3 +81,10 @@ export function showRoute(moveFocus = false) {
 
 window.addEventListener('hashchange', () => showRoute(true));
 showRoute();
+
+// PWA：注册 Service Worker 以支持离线（首次联网加载后，断网可玩）
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  });
+}

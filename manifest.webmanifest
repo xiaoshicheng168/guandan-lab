@@ -1,0 +1,17 @@
+{
+  "name": "掼蛋-Lab",
+  "short_name": "掼蛋Lab",
+  "description": "掼蛋规则入门与完整局练习：本地 AI 对手，离线可玩",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#203730",
+  "theme_color": "#203730",
+  "lang": "zh-CN",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
