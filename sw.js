@@ -1,23 +1,48 @@
 /* 掼蛋-Lab Service Worker：离线缓存（cache-first，断网可玩） */
-const CACHE = 'guandan-lab-v1';
+const CACHE = 'guandan-lab-v2';
+
+// 全量预缓存：应用运行所需的全部静态资源（不含 tests/、README 等）
 const SHELL = [
   './',
   './index.html',
   './styles.css',
-  './js/app.js',
   './favicon.svg',
   './manifest.webmanifest',
+  './migrate.html',
+  './migrate.js',
+  './js/app.js',
+  './js/ai.js',
+  './js/content-renderer.js',
+  './js/demos.js',
+  './js/game-view.js',
+  './js/match-codec.js',
+  './js/match-store.js',
+  './js/match.js',
+  './js/progress.js',
+  './js/recording.js',
+  './js/review-export.js',
+  './js/review-view.js',
+  './js/rules-content.js',
+  './js/rules-view.js',
+  './js/engine/cards.js',
+  './js/engine/compare.js',
+  './js/engine/identify.js',
+  './js/engine/index.js',
+  './js/engine/moves.js',
+  './js/engine/patterns.js',
+  './js/engine/table.js',
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/apple-touch-icon.png',
 ];
 
 self.addEventListener('install', (event) => {
-  event.waitUntil(
-    caches.open(CACHE)
-      .then((cache) => cache.addAll(SHELL))
-      .then(() => self.skipWaiting())
-  );
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE);
+    // 逐个添加，用 allSettled 避免单个失败导致整体回滚
+    await Promise.allSettled(SHELL.map((url) => cache.add(url)));
+    await self.skipWaiting();
+  })());
 });
 
 self.addEventListener('activate', (event) => {
