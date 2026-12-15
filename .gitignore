@@ -1,0 +1,11 @@
+# macOS
+.DS_Store
+
+# Python
+__pycache__/
+*.pyc
+
+# 施工回执与测试证据（本地保留，不进仓库）
+RECEIPT.md
+evidence/
+tests/evidence/

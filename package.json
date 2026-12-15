@@ -1,0 +1,15 @@
+{
+  "name": "guandan-lab",
+  "version": "0.5.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node tests/run-g0.mjs && node tests/run-g1.mjs && node tests/run-g2.mjs && node tests/run-g3.mjs && node tests/run-g4.mjs && node tests/run-g5.mjs",
+    "test:g0": "node tests/run-g0.mjs",
+    "test:g1": "node tests/run-g1.mjs",
+    "test:g2": "node tests/run-g2.mjs",
+    "test:g3": "node tests/run-g3.mjs",
+    "test:g4": "node tests/run-g4.mjs",
+    "test:g5": "node tests/run-g5.mjs"
+  }
+}

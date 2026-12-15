@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DPL 数据迁移</title>
+<style>body{max-width:860px;margin:40px auto;padding:0 20px;font:16px/1.7 system-ui;color:#222}button,input{font:inherit;margin:8px 0;padding:8px}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f2f4f6;padding:16px}small{display:block}</style>
+</head>
+<body>
+<h1>数据迁移</h1>
+<p>本页只读写<strong>当前 origin</strong> 的浏览器存储，不会上传任何数据</p>
+<p id="origin"></p>
+<p>导入前请关闭本页面的其他标签。相同主键跳过，localStorage 同键覆盖。允许从其它 origin 导出的文件导入到当前 origin（迁移场景）；结果里会标出「跨origin导入」。</p>
+<small>每个数据库使用独立事务。浏览器不支持跨数据库与 localStorage 的统一事务；失败会尝试补偿恢复，但断电、页面关闭、并发写入或恢复失败无法保证整体回滚。缺失 store 或数据库的创建也不能随数据事务原子回滚。</small>
+<button id="export">导出本场数据</button>
+<p><input id="file" type="file" accept="application/json,.json"><button id="import">导入本场数据</button></p>
+<pre id="result" role="status">尚未操作</pre>
+<script src="migrate.js"></script>
+</body>
+</html>
